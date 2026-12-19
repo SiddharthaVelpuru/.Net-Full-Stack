@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Employee Management</a>
+
+    <ul class="navbar-nav me-auto mb-0">
+      <!-- Admin-only links -->
+      <ng-container *ngIf="auth.getRole() === 'ADMIN'">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/admin/employees" routerLinkActive="active">Employees</a>
+        </li>
+      </ng-container>
+
+      <!-- Employee-only links -->
+      <ng-container *ngIf="auth.getRole() === 'EMPLOYEE'">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/employee/dashboard" routerLinkActive="active">My Dashboard</a>
+        </li>
+      </ng-container>
+    </ul>
+
+    <div class="d-flex align-items-center gap-2">
+      <span class="text-light small" *ngIf="auth.user() as u">
+        {{ u.name }} <span class="badge bg-info text-dark">{{ u.role }}</span>
+      </span>
+
+      <button class="btn btn-outline-light btn-sm" *ngIf="auth.isLoggedIn()" (click)="logout()">
+        Logout
+      </button>
+      <a class="btn btn-primary btn-sm" *ngIf="!auth.isLoggedIn()" routerLink="/login">Login</a>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,52 @@
+<div class="mb-4">
+  <h2>Welcome, {{ auth.user()?.name }}!</h2>
+  <p class="text-muted mb-0">Employee Dashboard - your profile and assigned tasks.</p>
+</div>
+
+<div class="row g-4">
+  <!-- Profile -->
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-header fw-semibold">My Profile</div>
+      <ul class="list-group list-group-flush" *ngIf="profile">
+        <li class="list-group-item"><strong>Name:</strong> {{ profile.name }}</li>
+        <li class="list-group-item"><strong>Email:</strong> {{ profile.email }}</li>
+        <li class="list-group-item"><strong>Department:</strong> {{ profile.department }}</li>
+        <li class="list-group-item"><strong>Designation:</strong> {{ profile.designation }}</li>
+        <li class="list-group-item"><strong>Salary:</strong> {{ profile.salary | number }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Tasks -->
+  <div class="col-md-8">
+    <div class="card h-100">
+      <div class="card-header fw-semibold">Assigned Tasks</div>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Task</th>
+              <th>Due Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let task of tasks; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ task.title }}</td>
+              <td>{{ task.dueDate }}</td>
+              <td [ngSwitch]="task.status">
+                <span *ngSwitchCase="'Pending'" class="badge bg-warning text-dark">Pending</span>
+                <span *ngSwitchCase="'In Progress'" class="badge bg-primary">In Progress</span>
+                <span *ngSwitchCase="'Completed'" class="badge bg-success">Completed</span>
+                <span *ngSwitchDefault class="badge bg-secondary">Unknown</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
