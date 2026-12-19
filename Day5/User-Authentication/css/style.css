@@ -1,0 +1,199 @@
+/* =====================================================================
+   style.css - shared styles for register.html, login.html, home.html
+   ===================================================================== */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --card: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* The hidden attribute must always win (used by the home page guard) */
+[hidden] { display: none !important; }
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: var(--text);
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #60a5fa 100%);
+}
+
+.container { width: 100%; max-width: 440px; }
+.container.wide { max-width: 560px; }
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 32px 28px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+h1 { font-size: 1.7rem; margin-bottom: 4px; color: var(--primary-dark); }
+.subtitle { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+
+/* ---------- Form ---------- */
+.form-group { margin-bottom: 16px; }
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); }
+input.valid { border-color: var(--success); }
+input.invalid { border-color: var(--danger); }
+
+.error-text {
+  display: block;
+  min-height: 1.1em;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--danger);
+}
+
+.password-wrapper { position: relative; }
+.password-wrapper input { padding-right: 70px; }
+
+.toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+/* Password strength meter */
+.strength { height: 6px; background: #e5e7eb; border-radius: 4px; margin-top: 8px; overflow: hidden; }
+#strengthBar { display: block; height: 100%; width: 0; border-radius: 4px; transition: width 0.3s, background-color 0.3s; }
+#strengthText { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
+
+.warning-text { color: var(--warning); font-size: 0.8rem; margin-top: 4px; }
+
+/* ---------- Buttons ---------- */
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+
+.btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.2s, opacity 0.2s;
+}
+
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: #e5e7eb; color: var(--text); }
+.btn-secondary:hover { background: #d1d5db; }
+.btn-danger { background: #fee2e2; color: var(--danger); }
+.btn-danger:hover { background: #fecaca; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.footer-text { text-align: center; margin-top: 18px; font-size: 0.9rem; color: var(--muted); }
+.footer-text a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.footer-text a:hover { text-decoration: underline; }
+
+.link-btn {
+  display: block;
+  margin: 14px auto 0;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Alerts (created dynamically with JavaScript) ---------- */
+.alert { padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 0.92rem; border-left: 4px solid; }
+.alert-success { background: #dcfce7; color: #166534; border-color: var(--success); }
+.alert-error { background: #fee2e2; color: #991b1b; border-color: var(--danger); }
+.alert-info { background: #dbeafe; color: #1e40af; border-color: var(--primary); }
+
+.shake { animation: shake 0.4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* ---------- Home page ---------- */
+.profile-header { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.greeting { font-size: 0.9rem; font-weight: 600; }
+
+.info-list { list-style: none; margin: 16px 0 20px; }
+
+.info-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.info-list li:hover { background: #e0e7ff; transform: translateX(4px); }
+.info-label { font-weight: 600; color: var(--muted); }
+.info-value { text-align: right; word-break: break-word; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .card { padding: 24px 18px; }
+  h1 { font-size: 1.4rem; }
+  .btn-row { flex-direction: column; }
+  .btn { width: 100%; }
+  .info-list li { flex-direction: column; gap: 2px; }
+  .info-value { text-align: left; }
+}

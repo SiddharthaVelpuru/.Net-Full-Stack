@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | User Authentication</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Create Account</h1>
+      <p class="subtitle">Register to get started</p>
+
+      <!-- Success / error messages are created here by JavaScript -->
+      <div id="alertArea" aria-live="polite"></div>
+
+      <form id="registerForm" novalidate>
+
+        <!-- EVENT WAY 1 - ATTRIBUTE: inline handlers (onfocus / onblur) -->
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g. Ravi Kumar"
+                 autocomplete="name" onfocus="highlightField(this)" onblur="unhighlightField(this)">
+          <small class="error-text"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="4-15 letters, numbers or _"
+                 autocomplete="username" onfocus="highlightField(this)" onblur="unhighlightField(this)">
+          <small class="error-text"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com"
+                 autocomplete="email" onfocus="highlightField(this)" onblur="unhighlightField(this)">
+          <small class="error-text"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="password" name="password" placeholder="Minimum 6 characters"
+                   autocomplete="new-password" onfocus="highlightField(this)" onblur="unhighlightField(this)">
+            <button type="button" class="toggle-btn" id="togglePassword">Show</button>
+          </div>
+          <div class="strength"><span id="strengthBar"></span></div>
+          <small id="strengthText">Password strength</small>
+          <small class="error-text"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password"
+                   autocomplete="new-password" onfocus="highlightField(this)" onblur="unhighlightField(this)">
+            <button type="button" class="toggle-btn" id="toggleConfirm">Show</button>
+          </div>
+          <small class="error-text"></small>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="registerBtn" class="btn btn-primary">Register</button>
+          <!-- EVENT WAY 1 - ATTRIBUTE: inline onclick -->
+          <button type="button" class="btn btn-secondary" onclick="clearFormFields()">Clear</button>
+        </div>
+      </form>
+
+      <p class="footer-text">Already have an account? <a href="login.html">Login</a></p>
+    </div>
+  </div>
+
+  <script src="js/register.js"></script>
+</body>
+</html>
