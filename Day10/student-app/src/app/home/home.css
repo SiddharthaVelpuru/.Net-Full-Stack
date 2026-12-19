@@ -1,0 +1,8 @@
+.home {
+  padding: 60px 30px;
+  text-align: center;
+  background-color: #f1f5f9;
+  min-height: 60vh;
+}
+.home h2 { color: #1e3a8a; }
+.home p { max-width: 600px; margin: 0 auto; line-height: 1.6; }
