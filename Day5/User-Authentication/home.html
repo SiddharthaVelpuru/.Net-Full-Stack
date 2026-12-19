@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | User Authentication</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container wide">
+    <!-- Hidden until home.js confirms there is an active login session.
+         This prevents any flash of content for users who are not logged in. -->
+    <div class="card" id="homeContent" hidden>
+      <div class="profile-header">
+        <div class="avatar" id="avatar">?</div>
+        <div>
+          <p class="greeting" id="greeting"></p>
+          <h1 id="welcomeTitle">Welcome!</h1>
+        </div>
+      </div>
+
+      <div id="alertArea" aria-live="polite"></div>
+
+      <p class="subtitle" id="welcomeSub"></p>
+
+      <!-- List items are created dynamically by home.js -->
+      <ul class="info-list" id="infoList"></ul>
+
+      <div class="btn-row">
+        <!-- EVENT WAY 1 - ATTRIBUTE: inline onclick -->
+        <button type="button" id="toggleBtn" class="btn btn-secondary" onclick="toggleDetails()">Hide Details</button>
+        <button type="button" id="logoutBtn" class="btn btn-primary">Logout</button>
+        <button type="button" id="deleteBtn" class="btn btn-danger">Delete Account</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/home.js"></script>
+</body>
+</html>

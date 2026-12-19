@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 - College Course Information</title>
+</head>
+<body>
+    <h1 align="center">College Course Information</h1>
+
+    <table border="1" cellpadding="8" cellspacing="0" align="center">
+        <caption><b>Course Enrollment Details (Sample Data)</b></caption>
+
+        <colgroup>
+            <col span="3" bgcolor="#e8f0fe">
+            <col span="3" bgcolor="#fff4e5">
+            <col span="2" bgcolor="#e9f7ef">
+        </colgroup>
+
+        <thead>
+            <tr>
+                <th colspan="3">Course Details</th>
+                <th colspan="3">Teaching Details</th>
+                <th colspan="2">Enrollment Details</th>
+            </tr>
+            <tr>
+                <th>Image</th>
+                <th>Course Name</th>
+                <th>Course Code</th>
+                <th>Faculty</th>
+                <th>Duration</th>
+                <th>Mode</th>
+                <th>Fees (&#8377;)</th>
+                <th>Students Enrolled</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td><img src="images/course-python.png" alt="Python course" width="80" height="80"></td>
+                <td>Python Programming</td>
+                <td>CS101</td>
+                <td rowspan="2">Dr. A. Kumar</td>
+                <td>3 Months</td>
+                <td rowspan="2">Offline</td>
+                <td>5,000</td>
+                <td>60</td>
+            </tr>
+            <tr>
+                <td><img src="images/course-web.png" alt="Web Technologies course" width="80" height="80"></td>
+                <td>Web Technologies</td>
+                <td>CS102</td>
+                <td>4 Months</td>
+                <td>6,500</td>
+                <td>55</td>
+            </tr>
+            <tr>
+                <td><img src="images/course-ml.png" alt="Machine Learning course" width="80" height="80"></td>
+                <td>Machine Learning</td>
+                <td>AI201</td>
+                <td rowspan="2">Prof. S. Lakshmi</td>
+                <td rowspan="2">6 Months</td>
+                <td rowspan="2">Online</td>
+                <td>12,000</td>
+                <td>45</td>
+            </tr>
+            <tr>
+                <td><img src="images/course-dbms.png" alt="DBMS course" width="80" height="80"></td>
+                <td>Database Management Systems</td>
+                <td>CS202</td>
+                <td>8,000</td>
+                <td>50</td>
+            </tr>
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <th colspan="6" align="right">Total</th>
+                <th>31,500</th>
+                <th>210</th>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>

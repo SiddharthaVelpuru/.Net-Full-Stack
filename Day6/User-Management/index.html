@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div>
+        <h1>User Management</h1>
+        <p>Live data from the DummyJSON Users API</p>
+      </div>
+      <button type="button" id="refreshBtn" class="btn btn-light">&#8635; Refresh</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Summary counts -->
+    <section class="stats" aria-label="Summary">
+      <article class="stat">
+        <span class="stat-label">Total users</span>
+        <strong class="stat-value" id="totalCount">–</strong>
+      </article>
+      <article class="stat">
+        <span class="stat-label">Male</span>
+        <strong class="stat-value" id="maleCount">–</strong>
+      </article>
+      <article class="stat">
+        <span class="stat-label">Female</span>
+        <strong class="stat-value" id="femaleCount">–</strong>
+      </article>
+      <article class="stat stat-wide">
+        <span class="stat-label">Users by department</span>
+        <ul id="departmentCounts" class="chips"></ul>
+      </article>
+    </section>
+
+    <!-- Search, filter and sort -->
+    <section class="toolbar" aria-label="Search, filter and sort">
+      <label class="field field-search">
+        <span>Search</span>
+        <input type="search" id="searchInput" placeholder="First or last name">
+      </label>
+      <label class="field">
+        <span>Gender</span>
+        <select id="genderFilter">
+          <option value="">All</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Age</span>
+        <select id="ageFilter">
+          <option value="">All</option>
+          <option value="above">Above 30</option>
+          <option value="below">30 and below</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Department</span>
+        <select id="departmentFilter">
+          <option value="">All</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Sort by</span>
+        <select id="sortSelect">
+          <option value="">Default (ID)</option>
+          <option value="name-asc">First name (A–Z)</option>
+          <option value="name-desc">First name (Z–A)</option>
+          <option value="age-asc">Age (ascending)</option>
+          <option value="age-desc">Age (descending)</option>
+        </select>
+      </label>
+      <button type="button" id="resetBtn" class="btn">Reset</button>
+    </section>
+
+    <p id="resultInfo" class="result-info" aria-live="polite"></p>
+
+    <!-- Loading, empty and error messages -->
+    <div id="message" class="message" role="status" hidden></div>
+
+    <!-- User cards are added here by script.js -->
+    <section id="userContainer" class="grid" aria-label="Users"></section>
+
+    <nav class="pagination" aria-label="Pagination">
+      <button type="button" id="prevBtn" class="btn" disabled>&larr; Previous</button>
+      <span id="pageInfo">Page 1</span>
+      <button type="button" id="nextBtn" class="btn" disabled>Next &rarr;</button>
+    </nav>
+  </main>
+
+  <!-- View Details modal -->
+  <dialog id="userModal" class="modal" aria-labelledby="modalName">
+    <div class="modal-box">
+      <button type="button" id="closeModal" class="modal-close" aria-label="Close">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </dialog>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

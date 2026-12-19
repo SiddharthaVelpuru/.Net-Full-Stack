@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Information Management - JavaScript Fundamentals</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f3f6fb;
+      color: #1f2937;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 32px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    header p { margin: 0; opacity: 0.9; }
+    main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .note {
+      background: #fff7e6;
+      border-left: 4px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+    section {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    section h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: #1e40af;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 6px;
+    }
+    section p {
+      margin: 6px 0;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88rem;
+      word-break: break-word;
+    }
+    footer { text-align: center; padding: 20px; color: #6b7280; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Information Management</h1>
+    <p>JavaScript Fundamentals: Tokens, Variables, Hoisting, Data Types and Arrays</p>
+  </header>
+
+  <main>
+    <div class="note">
+      Tip: press <strong>F12</strong> and open the <strong>Console</strong> tab to see the same output logged with <code>console.log()</code>.
+    </div>
+    <div id="output"></div>
+  </main>
+
+  <footer>Built with plain JavaScript (no frameworks or libraries)</footer>
+
+  <!-- External JavaScript file, loaded at the end so #output exists -->
+  <script src="script.js"></script>
+</body>
+</html>

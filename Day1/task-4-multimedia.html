@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 4 - Multimedia Gallery</title>
+</head>
+<body>
+    <h1 align="center">Multimedia Gallery</h1>
+    <p align="center">
+        <a href="#songs">Songs</a> |
+        <a href="#videos">Videos</a> |
+        <a href="#youtube">YouTube</a> |
+        <a href="#map">Map</a>
+    </p>
+    <hr>
+
+    <section id="songs">
+        <h2 align="center">Image and Audio Section</h2>
+
+        <div align="center">
+            <img src="images/song-1.png" alt="Morning Breeze cover" width="200" height="200">
+            <h3>Morning Breeze</h3>
+            <audio controls>
+                <source src="audio/song-1.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+
+        <div align="center">
+            <img src="images/song-2.png" alt="Night Drive cover" width="200" height="200">
+            <h3>Night Drive</h3>
+            <audio controls>
+                <source src="audio/song-2.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+
+        <div align="center">
+            <img src="images/song-3.png" alt="Happy Steps cover" width="200" height="200">
+            <h3>Happy Steps</h3>
+            <audio controls>
+                <source src="audio/song-3.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </section>
+    <hr>
+
+    <section id="videos">
+        <h2 align="center">Video Section</h2>
+
+        <div align="center">
+            <h3>Test Pattern Animation</h3>
+            <video width="480" height="270" controls preload="metadata">
+                <source src="videos/video-1.mp4" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+        </div>
+
+        <div align="center">
+            <h3>Fractal Zoom</h3>
+            <video width="480" height="270" controls preload="metadata">
+                <source src="videos/video-2.mp4" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+        </div>
+    </section>
+    <hr>
+
+    <section id="youtube">
+        <h2 align="center">YouTube Videos</h2>
+
+        <div align="center">
+            <h3>YouTube Video 1: HTML Full Course</h3>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/pQN-pnXPaVg"
+                title="HTML Full Course" allow="encrypted-media; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <p><a href="https://www.youtube.com/watch?v=pQN-pnXPaVg" target="_blank">Watch on YouTube</a></p>
+        </div>
+
+        <div align="center">
+            <h3>YouTube Video 2: Introduction to HTML Coding</h3>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/GDGejH3SDNQ"
+                title="Introduction to HTML Coding" allow="encrypted-media; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <p><a href="https://www.youtube.com/watch?v=GDGejH3SDNQ" target="_blank">Watch on YouTube</a></p>
+        </div>
+    </section>
+    <hr>
+
+    <section id="map">
+        <h2 align="center">Our Location</h2>
+        <div align="center">
+            <p>Seshadri Rao Gudlavalleru Engineering College, Gudlavalleru, Andhra Pradesh</p>
+            <iframe width="600" height="450"
+                src="https://www.google.com/maps?q=Seshadri+Rao+Gudlavalleru+Engineering+College,+Gudlavalleru&amp;output=embed"
+                title="College location on Google Maps" loading="lazy" allowfullscreen></iframe>
+        </div>
+    </section>
+</body>
+</html>

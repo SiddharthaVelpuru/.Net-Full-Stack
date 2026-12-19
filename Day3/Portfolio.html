@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velpuru Siddhartha - Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.65; color: #1e293b; background-color: white; }
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+        nav { position: sticky; top: 0; z-index: 1; background-color: rgba(255, 255, 255, 0.97); border-bottom: 1px solid #e2e8f0; }
+        nav .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; padding-top: 12px; padding-bottom: 12px; }
+        nav strong { color: #0f2747; letter-spacing: 1px; }
+        nav a { color: #475569; text-decoration: none; font-size: 14px; font-weight: 600; margin-right: 18px; }
+        nav a:hover { color: #1d4ed8; text-decoration: underline; }
+        header { background-color: #0f2747; color: white; padding: 90px 0; text-align: left; }
+        .tag { text-decoration: none; color: hsl(213, 94%, 78%); text-transform: uppercase; letter-spacing: 3px; font-size: 13px; font-weight: 700; }
+        #name { font-size: clamp(34px, 7vw, 62px); line-height: 1.2; margin: 10px 0 14px; word-spacing: 4px; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35); }
+        .word { display: inline-block; white-space: nowrap; margin-right: 18px; }
+        .letter { display: inline-block; opacity: 0; animation: reveal 7s ease infinite both; }
+        @keyframes reveal {
+            0% { opacity: 0; transform: translateY(28px); color: #60a5fa; }
+            8% { opacity: 1; transform: translateY(0); color: #60a5fa; }
+            16%, 48% { opacity: 1; color: white; }
+            90% { opacity: 1; }
+            95%, 100% { opacity: 0; }
+        }
+        .word:nth-child(1) .letter:nth-child(1) { animation-delay: 0.0s; }
+        .word:nth-child(1) .letter:nth-child(2) { animation-delay: 0.2s; }
+        .word:nth-child(1) .letter:nth-child(3) { animation-delay: 0.4s; }
+        .word:nth-child(1) .letter:nth-child(4) { animation-delay: 0.6s; }
+        .word:nth-child(1) .letter:nth-child(5) { animation-delay: 0.8s; }
+        .word:nth-child(1) .letter:nth-child(6) { animation-delay: 1.0s; }
+        .word:nth-child(1) .letter:nth-child(7) { animation-delay: 1.2s; }
+        .word:nth-child(2) .letter:nth-child(1) { animation-delay: 1.4s; }
+        .word:nth-child(2) .letter:nth-child(2) { animation-delay: 1.6s; }
+        .word:nth-child(2) .letter:nth-child(3) { animation-delay: 1.8s; }
+        .word:nth-child(2) .letter:nth-child(4) { animation-delay: 2.0s; }
+        .word:nth-child(2) .letter:nth-child(5) { animation-delay: 2.2s; }
+        .word:nth-child(2) .letter:nth-child(6) { animation-delay: 2.4s; }
+        .word:nth-child(2) .letter:nth-child(7) { animation-delay: 2.6s; }
+        .word:nth-child(2) .letter:nth-child(8) { animation-delay: 2.8s; }
+        .word:nth-child(2) .letter:nth-child(9) { animation-delay: 3.0s; }
+        .word:nth-child(2) .letter:nth-child(10) { animation-delay: 3.2s; }
+        .intro { max-width: 640px; color: #cbd5e1; margin-bottom: 28px; }
+        .button { display: inline-block; padding: 11px 26px; margin: 0 10px 10px 0; border: 2px solid #2563eb; border-radius: 6px; background-color: #2563eb; color: white; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }
+        .button:hover { background-color: #1d4ed8; border-color: #1d4ed8; }
+        .outline { background-color: transparent; border-color: #94a3b8; }
+        section { padding: 64px 0; scroll-margin-top: 60px; }
+        section:nth-of-type(even) { background-color: #f1f5f9; }
+        h2 { color: #0f2747; font-size: 28px; margin-bottom: 28px; }
+        h2::after { content: ""; display: block; width: 48px; height: 4px; margin-top: 6px; background-color: #2563eb; }
+        h3 { color: #0f2747; font-size: 17px; }
+        h2 + p { font-size: 18px; max-width: 820px; }
+        h2 ~ p { color: #334155; }
+        .about::first-letter { font-size: 30px; font-weight: bold; color: #2563eb; }
+        .about::first-line { font-weight: 600; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; }
+        #skills .grid, #certifications .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+        .card { background-color: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 22px; }
+        .card:hover { border-color: #2563eb; box-shadow: 0 8px 24px hsla(215, 50%, 23%, 0.12); }
+        div p { color: #475569; font-size: 15px; }
+        div > p { margin-top: 6px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 12px; }
+        .chips li { background-color: #eff6ff; color: #1e40af; border-radius: 5px; padding: 3px 12px; font-size: 14px; }
+        .chips li:first-child { background-color: #dbeafe; }
+        .chips li:last-child { border-bottom: 2px solid #93c5fd; }
+        .chips li:nth-child(even) { border: 1px solid #bfdbfe; }
+        .timeline { border-left: 3px solid #bfdbfe; padding-left: 22px; }
+        .item { position: relative; margin-bottom: 24px; }
+        .item::before { content: ""; position: absolute; left: -30px; top: 7px; width: 13px; height: 13px; border-radius: 50%; background-color: #2563eb; }
+        .date { color: #2563eb; font-size: 13px; font-weight: 700; font-style: italic; }
+        .sub { margin-bottom: 18px; }
+        #contact a:not(.button) { color: #1d4ed8; }
+        label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        input, textarea { width: 100%; padding: 10px; margin-bottom: 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; }
+        input[type="text"] { background-color: #f8fafc; }
+        input:focus, textarea:focus { outline: 3px solid #93c5fd; }
+        footer { background-color: #0f2747; color: #cbd5e1; text-align: center; padding: 22px; font-size: 14px; }
+        footer a { color: white; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="wrap">
+            <strong>VS</strong>
+            <div>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <div class="wrap">
+            <p class="tag">Portfolio</p>
+            <h1 id="name" aria-label="Velpuru Siddhartha">
+                <span class="word"><span class="letter">V</span><span class="letter">e</span><span class="letter">l</span><span class="letter">p</span><span class="letter">u</span><span class="letter">r</span><span class="letter">u</span></span>
+                <span class="word"><span class="letter">S</span><span class="letter">i</span><span class="letter">d</span><span class="letter">d</span><span class="letter">h</span><span class="letter">a</span><span class="letter">r</span><span class="letter">t</span><span class="letter">h</span><span class="letter">a</span></span>
+            </h1>
+            <p class="intro">B.Tech Computer Science (AI &amp; ML) student, aiming to start as an Assistant Developer and grow into an AI Developer.</p>
+            <a class="button" href="#contact">Contact Me</a>
+            <a class="button outline" href="#projects">View Projects</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="wrap">
+            <h2>About Me</h2>
+            <p class="about">I am a Computer Science (AI &amp; ML) undergraduate with a solid foundation in Data Structures and Algorithms, DBMS, and programming in C, C++, Java, Python and SQL. I have hands-on exposure to Generative AI and Large Language Models through an industry internship, and I am eager to build practical AI-driven applications.</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="wrap">
+            <h2>Technical Skills</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Programming Languages</h3>
+                    <ul class="chips"><li>C</li><li>C++</li><li>Java</li><li>Python</li><li>SQL</li></ul>
+                </div>
+                <div class="card">
+                    <h3>Core Concepts</h3>
+                    <ul class="chips"><li>Data Structures and Algorithms</li><li>DBMS</li></ul>
+                </div>
+                <div class="card">
+                    <h3>Artificial Intelligence</h3>
+                    <ul class="chips"><li>Machine Learning</li><li>Deep Learning</li><li>Generative AI</li><li>LLMs</li></ul>
+                </div>
+                <div class="card">
+                    <h3>Libraries and Tools</h3>
+                    <ul class="chips"><li>Scikit-Learn</li><li>Streamlit</li><li>VS Code</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="wrap">
+            <h2>Projects</h2>
+            <div class="grid">
+                <div class="card">
+                    <span class="date">Academic Project</span>
+                    <h3>Student Performance Predictor</h3>
+                    <p>Built a machine learning model to predict student academic performance from historical and behavioral data, with data preprocessing, model training and evaluation.</p>
+                    <ul class="chips"><li>Python</li><li>Scikit-Learn</li></ul>
+                </div>
+                <div class="card">
+                    <span class="date">Academic Project</span>
+                    <h3>Facial Expression Detection System</h3>
+                    <p>Developed a real-time web application that detects and classifies facial expressions, using an API-based service for analysis and showing results live.</p>
+                    <ul class="chips"><li>Streamlit</li><li>API Integration</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="wrap">
+            <h2>Experience and Education</h2>
+            <div class="grid">
+                <div>
+                    <h3 class="sub">Internship</h3>
+                    <div class="timeline">
+                    <div class="item">
+                        <span class="date">May - Jun 2026</span>
+                        <h3>Generative AI with LLMs</h3>
+                        <p>Short-term internship by SkillDzire in collaboration with APSCHE. Gained hands-on exposure to Generative AI concepts and Large Language Models.</p>
+                    </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="sub">Education</h3>
+                    <div class="timeline">
+                    <div class="item">
+                        <span class="date">2023 - 2027</span>
+                        <h3>B.Tech, CSE (AI &amp; ML)</h3>
+                        <p>Seshadri Rao Gudlavalleru Engineering College | GPA: 8.2</p>
+                    </div>
+                    <div class="item">
+                        <span class="date">2024</span>
+                        <h3>Diploma, Computer Science Engineering</h3>
+                        <p>Sri Jyothi Polytechnic, Vuyyuru | 88.89%</p>
+                    </div>
+                    <div class="item">
+                        <span class="date">2021</span>
+                        <h3>Secondary School Certificate</h3>
+                        <p>Montessori English Medium High School, Gudivada | GPA: 8.2</p>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <div class="wrap">
+            <h2>Certifications</h2>
+            <div class="grid">
+                <div class="card">
+                    <span class="date">2026</span>
+                    <h3>Quantum Fundamentals Program</h3>
+                    <p>Amaravati Quantum Valley, Qubitech and WISER. 4 weeks, 1 academic credit.</p>
+                </div>
+                <div class="card">
+                    <span class="date">Jul - Oct 2025</span>
+                    <h3>Privacy and Security in Online Social Media</h3>
+                    <p>NPTEL, IIT Madras</p>
+                </div>
+                <div class="card">
+                    <h3>Strengths</h3>
+                    <ul class="chips"><li>Problem Solving</li><li>Time Management</li><li>Multitasking</li><li>Stress Management</li></ul>
+                </div>
+                <div class="card">
+                    <h3>Interests</h3>
+                    <ul class="chips"><li>Learning New Skills</li><li>Cricket</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="wrap">
+            <h2>Contact</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Get in Touch</h3>
+                    <p><b>Location:</b> Gudivada, Krishna District, Andhra Pradesh - 521301</p>
+                    <p><b>Phone:</b> <a href="tel:+918367473788">+91 83674 73788</a></p>
+                    <p><b>Email:</b> <a href="mailto:siddharthas305@gmail.com">siddharthas305@gmail.com</a></p>
+                    <p><b>LinkedIn:</b> <a href="https://linkedin.com/in/velpuru-siddhartha-764967358" target="_blank">velpuru-siddhartha</a></p>
+                </div>
+                <form class="card" action="mailto:siddharthas305@gmail.com" method="post" enctype="text/plain">
+                    <label for="visitor">Your Name</label>
+                    <input type="text" id="visitor" name="name" placeholder="Enter your name" required>
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Write your message" required></textarea>
+                    <button class="button" type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>Velpuru Siddhartha | <a href="#">Back to Top</a></footer>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Information</title>
+    <style>
+        /* 1. Universal Selector */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* 2. Element Selector */
+        p {
+            color: #444;
+            font-size: 16px;
+        }
+
+        /* 3. ID Selector */
+        #main-heading {
+            color: blue;
+            text-align: center;
+        }
+
+        /* 4. Class Selector */
+        .highlight {
+            background-color: lightyellow;
+            padding: 10px;
+        }
+
+        /* 5. Grouping Selector */
+        h1, h2 {
+            font-family: Arial, sans-serif;
+        }
+
+        /* 6. Descendant Selector */
+        div p {
+            color: green;
+        }
+
+        /* 7. Child Selector */
+        div > p {
+            font-weight: bold;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h2 + p {
+            color: red;
+        }
+
+        /* 9. General Sibling Selector */
+        h2 ~ p {
+            font-style: italic;
+        }
+
+        /* 10. Attribute Selector */
+        input[type="text"] {
+            border: 2px solid blue;
+            padding: 8px;
+        }
+
+        /* 11. Pseudo-class Selectors */
+        button:hover {
+            background-color: green;
+            color: white;
+        }
+
+        input:focus {
+            background-color: lightyellow;
+            outline: 2px solid orange;
+        }
+
+        li:first-child {
+            color: red;
+        }
+
+        li:last-child {
+            color: blue;
+        }
+
+        li:nth-child(2) {
+            background-color: lightgreen;
+        }
+
+        a:hover {
+            color: red;
+        }
+
+        /* 12. Pseudo-elements */
+        .description::first-letter {
+            font-size: 30px;
+            color: red;
+        }
+
+        .description::first-line {
+            font-weight: bold;
+        }
+
+        h2::before {
+            content: "★ ";
+            color: orange;
+        }
+
+        h2::after {
+            content: " ✓";
+            color: green;
+        }
+
+        body {
+            background-color: #f2f2f2;
+            margin: 20px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background-color: blue;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="main-heading">Course Information</h1>
+
+        <h2>About Our Courses</h2>
+        <p class="description">
+            We provide different courses for students.
+            These courses help students improve their technical skills.
+        </p>
+
+        <div>
+            <p>Learn HTML and CSS for web development.</p>
+            <p>Learn JavaScript for interactive websites.</p>
+        </div>
+
+        <p class="highlight">
+            All courses are designed for beginners.
+        </p>
+
+        <h2>Available Courses</h2>
+        <ul>
+            <li>HTML and CSS</li>
+            <li>JavaScript</li>
+            <li>Python Programming</li>
+            <li>Database Management</li>
+        </ul>
+
+        <h2>Student Details</h2>
+        <p>Name: Rahul Sharma</p>
+        <p>Course: Web Development</p>
+
+        <h2>Registration Form</h2>
+        <form>
+            <label>Student Name:</label><br><br>
+            <input type="text" placeholder="Enter your name">
+            <br><br>
+
+            <label>Email:</label><br><br>
+            <input type="email" placeholder="Enter your email">
+            <br><br>
+
+            <label>Course:</label><br><br>
+            <select>
+                <option>HTML and CSS</option>
+                <option>JavaScript</option>
+                <option>Python</option>
+            </select>
+            <br><br>
+
+            <button type="submit">Register</button>
+            <button type="reset">Reset</button>
+        </form>
+
+        <h2>Useful Links</h2>
+        <p>
+            <a href="https://www.google.com" target="_blank">Visit Google</a>
+        </p>
+        <p>
+            <a href="https://www.w3schools.com/css/" target="_blank">Learn CSS</a>
+        </p>
+    </div>
+</body>
+</html>
