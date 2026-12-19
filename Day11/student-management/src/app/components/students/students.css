@@ -1,0 +1,46 @@
+.badge {
+  font-size: 0.9rem;
+  background-color: #ffb703;
+  color: #1f2a5a;
+  padding: 4px 12px;
+  border-radius: 20px;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.filter {
+  text-decoration: none;
+  background-color: #fff;
+  border: 2px solid #1f2a5a;
+  color: #1f2a5a;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.filter:hover,
+.filter.active {
+  background-color: #1f2a5a;
+  color: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.empty {
+  text-align: center;
+  color: #777;
+  margin-top: 40px;
+}

@@ -1,0 +1,19 @@
+<section class="hero">
+  <h1>Welcome to the Student Management Application</h1>
+  <p>
+    Browse student profiles, view detailed information and filter students by
+    department &mdash; all without a page reload.
+  </p>
+  <a class="btn" routerLink="/students">View All Students</a>
+</section>
+
+<section class="quick-links">
+  <h2>Browse by Department</h2>
+  <div class="dept-buttons">
+    @for (dept of departments; track dept) {
+      <a class="dept-btn" routerLink="/students" [queryParams]="{ department: dept }">
+        {{ dept }}
+      </a>
+    }
+  </div>
+</section>

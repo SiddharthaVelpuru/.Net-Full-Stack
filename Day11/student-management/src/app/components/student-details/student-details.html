@@ -1,0 +1,26 @@
+<a class="back" routerLink="/students">&larr; Back to Students</a>
+
+@if (student(); as s) {
+  <div class="details">
+    <img class="avatar" [src]="s.image" [alt]="s.name" />
+
+    <div class="info">
+      <h1>{{ s.name }}</h1>
+      <table>
+        <tr><th>Student ID</th><td>{{ s.id }}</td></tr>
+        <tr><th>Roll Number</th><td>{{ s.rollNumber }}</td></tr>
+        <tr><th>Department</th><td>{{ s.department }}</td></tr>
+        <tr><th>Year</th><td>{{ s.year }}</td></tr>
+        <tr><th>CGPA</th><td>{{ s.cgpa }}</td></tr>
+        <tr><th>Email</th><td>{{ s.email }}</td></tr>
+        <tr><th>Phone</th><td>{{ s.phone }}</td></tr>
+      </table>
+      <p class="about">{{ s.about }}</p>
+    </div>
+  </div>
+} @else {
+  <div class="not-found">
+    <h2>Student not found</h2>
+    <p>No student exists with ID {{ id() }}.</p>
+  </div>
+}

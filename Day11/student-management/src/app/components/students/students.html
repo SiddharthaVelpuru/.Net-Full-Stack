@@ -1,0 +1,38 @@
+<h1>
+  Students
+  @if (department()) {
+    <span class="badge">{{ department() }}</span>
+  }
+</h1>
+
+<!-- Department filter (query parameter routing) -->
+<div class="filters">
+  <a
+    routerLink="/students"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="filter"
+    >All</a
+  >
+  @for (dept of departments; track dept) {
+    <a
+      routerLink="/students"
+      [queryParams]="{ department: dept }"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="filter"
+    >
+      {{ dept }}
+    </a>
+  }
+</div>
+
+@if (students().length > 0) {
+  <div class="grid">
+    @for (student of students(); track student.id) {
+      <app-student-card [student]="student" />
+    }
+  </div>
+} @else {
+  <p class="empty">No students found for the selected department.</p>
+}
